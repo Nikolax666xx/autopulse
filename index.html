@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a" id="metaThemeColor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="АвтоПульс">
+<meta name="author" content="Николай Аксенов, Владивосток">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>АвтоПульс — Сервисная книжка</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --header-bg: #162033;
+    --nav-bg: #162033;
+    --card: #1e293b;
+    --card2: #273549;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-fg: #0f172a;
+    --track: #0b1120;
+    --ok: #22c55e;
+    --warn: #eab308;
+    --bad: #ef4444;
+    --border: #334155;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100%;
+    line-height: 1.4;
+    overflow-x: hidden;
+  }
+  body { padding-bottom: 78px; }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+  .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
+  .brand-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; letter-spacing: 0.3px; color: var(--accent); }
+  .brand-logo { width: 22px; height: 22px; border-radius: 6px; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .garage-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .car-title-btn { background: none; border: none; color: var(--text); font-size: 18px; font-weight: 700; text-align: left; display: flex; align-items: center; gap: 6px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .header-sub { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pace-text { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .odo-box { display: flex; align-items: center; gap: 5px; background-color: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; max-width: 175px; flex-shrink: 0; }
+  .odo-box span { font-size: 12px; color: var(--muted); }
+  .odo-box input { width: 82px; flex: 0 0 82px; background: transparent; border: none; color: var(--accent); font-weight: 700; font-size: 15px; text-align: right; outline: none; }
+  main { padding: 12px 14px; max-width: 600px; margin: 0 auto; min-height: calc(100vh - 165px); touch-action: pan-y; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+  .card { background-color: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+  .card-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .node-ico { width: 30px; height: 30px; border-radius: 9px; background-color: var(--card2); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .card-title { font-weight: 700; font-size: 15px; color: var(--text); }
+  .badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background-color: var(--card2); white-space: nowrap; }
+  .progress { height: 8px; background-color: var(--track); border-radius: 99px; overflow: hidden; margin: 8px 0; }
+  .progress-bar { height: 100%; transition: width 0.25s; }
+  .meta-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .btn { border: none; border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--text); background-color: var(--card2); text-decoration: none; }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background-color: var(--accent); color: var(--accent-fg); }
+  .btn-ok { background-color: rgba(34, 197, 94, 0.16); color: var(--ok); border: 1px solid rgba(34, 197, 94, 0.35); }
+  .btn-danger { background-color: rgba(239, 68, 68, 0.16); color: var(--bad); }
+  .btn-full { width: 100%; }
+  .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { background-color: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 99px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+  .chip.active { background-color: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 700; }
+  .theme-dots { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .theme-dot { width: 34px; height: 34px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+  .theme-dot.active { border-color: var(--text); transform: scale(1.1); }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; height: 66px; background-color: var(--nav-bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 30; }
+  nav button { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; cursor: pointer; position: relative; }
+  nav button.active { color: var(--accent); font-weight: 700; }
+  nav button.active::before { content: ""; position: absolute; top: 0; width: 34px; height: 3px; border-radius: 0 0 4px 4px; background-color: var(--accent); }
+  nav button span.ico { font-size: 19px; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 50; align-items: flex-end; justify-content: center; }
+  .modal.open { display: flex; }
+  .modal-box { background-color: var(--card); width: 100%; max-width: 600px; border-radius: 18px 18px 0 0; padding: 16px; max-height: 88vh; overflow-y: auto; border-top: 1px solid var(--border); }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select, .field textarea { width: 100%; background-color: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 10px; border-radius: 9px; font-size: 14px; font-family: inherit; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .empty { text-align: center; color: var(--muted); padding: 24px 10px; font-size: 13px; }
+  .author-card { background-color: var(--card); border: 1px solid var(--accent); border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .author-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .author-city { font-size: 11px; font-weight: 700; color: var(--accent); background-color: var(--card2); padding: 3px 8px; border-radius: 99px; }
+  .author-story { font-size: 13px; color: var(--text); opacity: 0.88; line-height: 1.45; margin-bottom: 10px; }
+  .author-contact { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+  .author-contact a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .footer-brand { text-align: center; font-size: 12px; color: var(--muted); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-row">
+    <div class="brand-badge"><img src="data:image/png;base64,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" alt="" class="brand-logo"> АВТОПУЛЬС <span style="color:var(--muted);font-weight:500;">• AutoPulse</span></div>
+    <div class="top-actions">
+      <button class="btn btn-sm" id="themeBtn" onclick="toggleTheme()" title="Сменить фон">☀️ День</button>
+      <button class="btn btn-sm" onclick="openGarageModal()">🚗 Гараж ▾</button>
+    </div>
+  </div>
+  <div class="garage-bar">
+    <button class="car-title-btn" onclick="openCarModal()">
+      <span id="hdrCarName">Мой автомобиль</span> <span style="font-size:13px;color:var(--muted)">✏️</span>
+    </button>
+  </div>
+  <div class="header-sub">
+    <div class="pace-text" id="hdrPace">Темп: мало данных</div>
+    <div class="odo-box">
+      <span>Пробег:</span>
+      <input type="number" id="odoInput" min="0" max="9999999" inputmode="numeric" onchange="updateOdo(this.value)">
+      <span>км</span>
+    </div>
+  </div>
+</header>
+
+<main id="swipeArea">
+  <section id="tab-res" class="tab active">
+    <div id="resList"></div>
+    <button class="btn btn-full" style="margin-top:4px" onclick="openNodeModal()">+ Добавить карточку узла</button>
+  </section>
+
+  <section id="tab-hist" class="tab">
+    <div class="chips" id="histFilters"></div>
+    <button class="btn btn-primary btn-full" style="margin-bottom:10px" onclick="openRecordModal()">+ Добавить запись ТО</button>
+    <div id="histList"></div>
+  </section>
+
+  <section id="tab-plan" class="tab">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:12px;color:var(--muted)">Бюджет запланированных работ</div>
+        <div style="font-size:20px;font-weight:800;color:var(--accent)" id="planTotal">0 ₽</div>
+      </div>
+      <button class="btn btn-primary" onclick="openPlanModal()">+ В план</button>
+    </div>
+    <div id="planList"></div>
+  </section>
+
+  <section id="tab-cheat" class="tab">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🎨 Оформление и цвет</span>
+        <span style="font-size:12px;color:var(--muted)" id="accentLabel">Небесный</span>
+      </div>
+      <div class="row-2" style="margin-bottom:10px">
+        <button class="btn btn-sm" id="btnDark" onclick="setMode('dark')">🌙 Темный фон</button>
+        <button class="btn btn-sm" id="btnLight" onclick="setMode('light')">☀️ Светлый фон</button>
+      </div>
+      <div class="theme-dots" id="accentDots"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">📣 Поделиться приложением</span>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Отправит чистый файл «АвтоПульс» (без ваших личных записей и пробега) другу в WhatsApp или Telegram.</p>
+      <button class="btn btn-primary btn-full" onclick="shareCleanFile()">📤 Отправить чистый файл</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🚘 Автомобиль</span>
+        <button class="btn btn-sm" onclick="openCarModal()">✏️ Изменить</button>
+      </div>
+      <div id="carInfoBox" style="font-size:13px;color:var(--muted)"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">💰 Стоимость владения (ТО)</span></div>
+      <div id="costStats" style="font-size:13px;color:var(--muted)">Добавьте записи с ценой в историю для расчета стоимости 1 км.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">📋 Артикулы и объемы</span>
+        <button class="btn btn-sm" onclick="openCheatModal()">+ Добавить</button>
+      </div>
+      <div id="cheatList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">💾 Резервная копия (JSON)</span></div>
+      <div class="row-2" style="margin-bottom:8px">
+        <button class="btn btn-sm" onclick="exportCarJSON()">Выгрузить авто</button>
+        <button class="btn btn-sm" onclick="exportGarageJSON()">Весь гараж</button>
+      </div>
+      <div class="field">
+        <textarea id="jsonArea" rows="4" placeholder="Вставьте JSON-бэкап сюда..."></textarea>
+      </div>
+      <button class="btn btn-ok btn-full" onclick="importJSON()">Восстановить из JSON</button>
+    </div>
+
+    <div class="author-card">
+      <div class="author-header">
+        <span class="card-title">👨‍🔧 Об авторе проекта</span>
+        <span class="author-city">📍 Владивосток</span>
+      </div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:6px;color:var(--text)">Николай Аксенов</div>
+      <p class="author-story">
+        Создал «АвтоПульс» для своего гаража во Владивостоке, когда надоели громоздкие приложения с рекламой, платными подписками и потерянные бумажные чеки. Хотелось иметь под рукой легкую, автономную книжку, где за секунду видно остаток ресурса масла и узлов, артикулы расходников и реальную историю обслуживания всех машин в семье. Пользуйтесь свободно и делитесь с друзьями!
+      </p>
+      <div class="author-contact">
+        <span>Связь и идеи по улучшению:</span>
+        <a href="mailto:nikolax666xx@gmail.com">nikolax666xx@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="footer-brand">
+      АвтоПульс (AutoPulse) • Разработано Николаем Аксеновым, Владивосток
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button id="nav-res" class="active" onclick="switchTab('res', this)"><span class="ico">📊</span>Ресурс</button>
+  <button id="nav-hist" onclick="switchTab('hist', this)"><span class="ico">📖</span>История</button>
+  <button id="nav-plan" onclick="switchTab('plan', this)"><span class="ico">🗓️</span>План</button>
+  <button id="nav-cheat" onclick="switchTab('cheat', this)"><span class="ico">🧰</span>Шпаргалка</button>
+</nav>
+
+<div class="modal" id="garageModal" onclick="if(event.target===this)closeModals()">
+  <div class="modal-box">
+    <div class="card-head"><span class="card-title">🚗 Мой гараж</span><button class="btn btn-sm" onclick="closeModals()">✕</button></div>
+    <div id="garageList" style="margin-bottom:10px"></div>
+    <button class="btn btn-primary btn-full" onclick="addNewCar()">+ Добавить автомобиль</button>
+  </div>
+</div>
+
+<div class="modal" id="carModal" onclick="if(event.target===this)closeModals()">
+  <div class="modal-box">
+    <div class="card-head"><span class="card-title">Параметры автомобиля</span><button class="btn btn-sm" onclick="closeModals()">✕</button></div>
+    <div class="field"><label>Марка и модель</label><input id="carNameInput" placeholder="Например: Subaru Levorg VM4"></div>
+    <div class="row-2">
+      <div class="field"><label>Год выпуска</label><input id="carYearInput" placeholder="2015"></div>
+      <div class="field"><label>Госномер</label><input id="carPlateInput" placeholder="А000АА 125"></div>
+    </div>
+    <div class="field"><label>Двигатель / КПП</label><input id="carEngineInput" placeholder="FB16 DIT / КПП"></div>
+    <div class="field"><label>VIN / Номер кузова</label><input id="carVinInput" placeholder="VM4-000000"></div>
+    <button class="btn btn-primary btn-full" onclick="saveCar()">Сохранить</button>
+  </div>
+</div>
+
+<div class="modal" id="nodeModal" onclick="if(event.target===this)closeModals()">
+  <div class="modal-box">
+    <div class="card-head"><span class="card-title">Карточка узла</span><button class="btn btn-sm" onclick="closeModals()">✕</button></div>
+    <div class="field"><label>Название узла</label><input id="nodeNameInput" placeholder="Например: Свечи зажигания"></div>
+    <div class="field"><label>Регламент замены (км)</label><input type="number" id="nodeIntInput" placeholder="40000"></div>
+    <button class="btn btn-primary btn-full" onclick="saveNode()">Сохранить узел</button>
+  </div>
+</div>
+
+<div class="modal" id="recModal" onclick="if(event.target===this)closeModals()">
+  <div class="modal-box">
+    <div class="card-head"><span class="card-title" id="recModalTitle">Запись ТО</span><button class="btn btn-sm" onclick="closeModals()">✕</button></div>
+    <input type="hidden" id="recId">
+    <div class="row-2">
+      <div class="field"><label>Дата</label><input type="date" id="recDate"></div>
+      <div class="field"><label>Пробег (км)</label><input type="number" id="recMileage"></div>
+    </div>
+    <div class="field"><label>Узел / Категория</label><select id="recCat"></select></div>
+    <div class="field"><label>Масло, фильтры, запчасти</label><input id="recMat" placeholder="Артикулы, вязкость, объем"></div>
+    <div class="row-2">
+      <div class="field"><label>Мастер / СТО</label><input id="recMaster" placeholder="Сам / СТО"></div>
+      <div class="field"><label>Стоимость (₽)</label><input type="number" id="recCost" value="0"></div>
+    </div>
+    <div class="field"><label>Примечание</label><input id="recNote" placeholder="Комментарий"></div>
+    <button class="btn btn-primary btn-full" onclick="saveRecord()">Сохранить запись</button>
+  </div>
+</div>
+
+<div class="modal" id="planModal" onclick="if(event.target===this)closeModals()">
+  <div class="modal-box">
+    <div class="card-head"><span class="card-title">Запланировать работу</span><button class="btn btn-sm" onclick="closeModals()">✕</button></div>
+    <input type="hidden" id="planId">
+    <div class="field"><label>Что сделать</label><input id="planTitle" placeholder="Замена масла и фильтров"></div>
+    <div class="field"><label>Категория</label><select id="planCat"></select></div>
+    <div class="row-2">
+      <div class="field"><label>Ориентир пробега</label><input type="number" id="planMileage" placeholder="100000"></div>
+      <div class="field"><label>Срок / Дата</label><input id="planDate" placeholder="Весна 2027"></div>
+    </div>
+    <div class="field"><label>Бюджет (₽)</label><input type="number" id="planBudget" value="0"></div>
+    <div class="field"><label>Заметка</label><input id="planNote"></div>
+    <button class="btn btn-primary btn-full" onclick="savePlan()">Сохранить в план</button>
+  </div>
+</div>
+
+<div class="modal" id="cheatModal" onclick="if(event.target===this)closeModals()">
+  <div class="modal-box">
+    <div class="card-head"><span class="card-title">Строка шпаргалки</span><button class="btn btn-sm" onclick="closeModals()">✕</button></div>
+    <input type="hidden" id="cheatId">
+    <div class="field"><label>Название (напр. Масляный фильтр)</label><input id="cheatName"></div>
+    <div class="field"><label>Артикул / Объем</label><input id="cheatVal"></div>
+    <button class="btn btn-primary btn-full" onclick="saveCheat()">Сохранить</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'autopulse_garage_v1';
+const THEME_KEY = 'autopulse_theme';
+const ACCENT_KEY = 'autopulse_accent';
+const TAB_ORDER = ['res', 'hist', 'plan', 'cheat'];
+let currentTab = 'res';
+
+const ACCENTS = [
+  { id: 'sky', name: 'Небесный', dark: '#38bdf8', light: '#0284c7', darkBg: '#0f172a', lightBg: '#eff6ff', darkCard: '#1e293b', lightCard: '#ffffff' },
+  { id: 'mint', name: 'Изумрудный', dark: '#34d399', light: '#059669', darkBg: '#06201a', lightBg: '#ecfdf5', darkCard: '#0d332a', lightCard: '#ffffff' },
+  { id: 'lavender', name: 'Лавандовый', dark: '#c084fc', light: '#9333ea', darkBg: '#1b102c', lightBg: '#faf5ff', darkCard: '#2a1942', lightCard: '#ffffff' },
+  { id: 'amber', name: 'Янтарный', dark: '#fbbf24', light: '#d97706', darkBg: '#1f160a', lightBg: '#fffbeb', darkCard: '#332410', lightCard: '#ffffff' },
+  { id: 'rose', name: 'Малиновый', dark: '#fb7185', light: '#e11d48', darkBg: '#240f17', lightBg: '#fff1f2', darkCard: '#381724', lightCard: '#ffffff' }
+];
+
+function getNodeIcon(cat) {
+  const s = (cat || '').toLowerCase();
+  if (s.includes('масл')) return '🛢️';
+  if (s.includes('воздуш')) return '🌬️';
+  if (s.includes('салон')) return '❄️';
+  if (s.includes('кпп') || s.includes('вариатор') || s.includes('акпп') || s.includes('мкпп')) return '⚙️';
+  if (s.includes('редуктор') || s.includes('дифференц') || s.includes('мост')) return '🔧';
+  if (s.includes('свеч')) return '⚡';
+  if (s.includes('тормоз') || s.includes('колод')) return '🛑';
+  if (s.includes('антифриз') || s.includes('охлажд')) return '🌡️';
+  if (s.includes('акб') || s.includes('аккум')) return '🔋';
+  if (s.includes('шин') || s.includes('колес')) return '🛞';
+  return '🔩';
+}
+
+function applyAppearance() {
+  const mode = localStorage.getItem(THEME_KEY) || 'dark';
+  const accentId = localStorage.getItem(ACCENT_KEY) || 'sky';
+  const isLight = mode === 'light';
+  const acc = ACCENTS.find(a => a.id === accentId) || ACCENTS[0];
+  const root = document.documentElement;
+
+  const vars = isLight ? {
+    '--bg': acc.lightBg,
+    '--header-bg': '#ffffff',
+    '--nav-bg': '#ffffff',
+    '--card': acc.lightCard,
+    '--card2': '#e2e8f0',
+    '--text': '#0f172a',
+    '--muted': '#64748b',
+    '--accent': acc.light,
+    '--accent-fg': '#ffffff',
+    '--track': '#e2e8f0',
+    '--ok': '#16a34a',
+    '--warn': '#d97706',
+    '--bad': '#dc2626',
+    '--border': '#cbd5e1',
+    '--shadow': '0 2px 8px rgba(15, 23, 42, 0.06)'
+  } : {
+    '--bg': acc.darkBg,
+    '--header-bg': acc.darkBg,
+    '--nav-bg': acc.darkBg,
+    '--card': acc.darkCard,
+    '--card2': 'rgba(255,255,255,0.08)',
+    '--text': '#f8fafc',
+    '--muted': '#94a3b8',
+    '--accent': acc.dark,
+    '--accent-fg': '#0f172a',
+    '--track': 'rgba(0,0,0,0.35)',
+    '--ok': '#22c55e',
+    '--warn': '#eab308',
+    '--bad': '#ef4444',
+    '--border': 'rgba(255,255,255,0.12)',
+    '--shadow': 'none'
+  };
+
+  Object.keys(vars).forEach(k => root.style.setProperty(k, vars[k]));
+  document.body.style.backgroundColor = vars['--bg'];
+  document.body.style.color = vars['--text'];
+
+  const tBtn = document.getElementById('themeBtn');
+  if (tBtn) tBtn.textContent = isLight ? '🌙 Ночь' : '☀️ День';
+  document.getElementById('metaThemeColor').setAttribute('content', vars['--bg']);
+
+  const bDark = document.getElementById('btnDark');
+  const bLight = document.getElementById('btnLight');
+  if (bDark && bLight) {
+    bDark.className = 'btn btn-sm ' + (!isLight ? 'btn-primary' : '');
+    bLight.className = 'btn btn-sm ' + (isLight ? 'btn-primary' : '');
+  }
+
+  const lbl = document.getElementById('accentLabel');
+  if (lbl) lbl.textContent = acc.name;
+  const dots = document.getElementById('accentDots');
+  if (dots) {
+    dots.innerHTML = ACCENTS.map(a => `
+      <button class="theme-dot ${a.id === acc.id ? 'active' : ''}"
+        style="background:${isLight ? a.light : a.dark}"
+        title="${a.name}"
+        onclick="setAccent('${a.id}')"></button>
+    `).join('');
+  }
+}
+
+function setMode(mode) {
+  localStorage.setItem(THEME_KEY, mode);
+  applyAppearance();
+}
+
+function toggleTheme() {
+  const cur = localStorage.getItem(THEME_KEY) || 'dark';
+  setMode(cur === 'light' ? 'dark' : 'light');
+}
+
+function setAccent(id) {
+  localStorage.setItem(ACCENT_KEY, id);
+  applyAppearance();
+}
+
+applyAppearance();
+
+function createBlankCar(name = 'Мой автомобиль') {
+  return {
+    id: 'car_' + Date.now() + '_' + Math.floor(Math.random()*1000),
+    car: { name, year: '', plate: '', engine: '', vin: '' },
+    odo: 0,
+    intervals: {
+      'Моторное масло': 5000,
+      'Воздушный фильтр': 10000,
+      'Салонный фильтр': 10000,
+      'КПП': 30000,
+      'Редукторы': 40000
+    },
+    records: [],
+    plans: [],
+    cheat: [],
+    filter: 'Все'
+  };
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.cars) && parsed.cars.length) return parsed;
+    }
+  } catch (e) {}
+  const first = createBlankCar();
+  return { activeId: first.id, cars: [first] };
+}
+
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+function activeCar() {
+  let c = state.cars.find(x => x.id === state.activeId);
+  if (!c) { c = state.cars[0]; state.activeId = c.id; }
+  return c;
+}
+
+function normalizeCat(cat) { return cat === 'Вариатор' ? 'КПП' : cat; }
+function fmt(n) { return Number(n || 0).toLocaleString('ru-RU'); }
+
+function switchTab(id, btn) {
+  currentTab = id;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  const navBtn = btn || document.getElementById('nav-' + id);
+  if (navBtn) navBtn.classList.add('active');
+  window.scrollTo({ top: 0 });
+  renderAll();
+}
+
+let touchStartX = 0, touchStartY = 0, swipeIgnored = false;
+const swipeArea = document.getElementById('swipeArea');
+swipeArea.addEventListener('touchstart', (e) => {
+  if (e.touches.length !== 1) return;
+  swipeIgnored = Boolean(e.target.closest('.chips, input, textarea, select'));
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+swipeArea.addEventListener('touchend', (e) => {
+  if (swipeIgnored || !e.changedTouches.length || document.querySelector('.modal.open')) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    const idx = TAB_ORDER.indexOf(currentTab);
+    if (dx < 0 && idx < TAB_ORDER.length - 1) switchTab(TAB_ORDER[idx + 1]);
+    else if (dx > 0 && idx > 0) switchTab(TAB_ORDER[idx - 1]);
+  }
+}, { passive: true });
+
+function closeModals() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); }
+
+function calcPace(carObj) {
+  const recs = [...carObj.records].filter(r => r.date && r.mileage > 0).sort((a,b) => new Date(a.date) - new Date(b.date));
+  if (recs.length < 2) return null;
+  const days = (new Date(recs[recs.length - 1].date) - new Date(recs[0].date)) / 86400000;
+  const dist = Math.max(carObj.odo, recs[recs.length - 1].mileage) - recs[0].mileage;
+  return (days >= 14 && dist > 0) ? (dist / days) : null;
+}
+
+function renderAll() {
+  const c = activeCar();
+  document.getElementById('hdrCarName').textContent = c.car.name || 'Мой автомобиль';
+  document.getElementById('odoInput').value = c.odo || 0;
+  const pace = calcPace(c);
+  document.getElementById('hdrPace').textContent = pace ? `Темп: ~${fmt(Math.round(pace * 30))} км/мес` : 'Темп: мало данных';
+  renderRes(c, pace);
+  renderHist(c);
+  renderPlan(c);
+  renderCheat(c);
+  applyAppearance();
+}
+
+function renderRes(c, pace) {
+  const box = document.getElementById('resList');
+  box.innerHTML = '';
+  Object.keys(c.intervals).forEach(cat => {
+    const interval = Number(c.intervals[cat]) || 5000;
+    const last = c.records.filter(r => normalizeCat(r.category) === cat).sort((a,b) => b.mileage - a.mileage)[0];
+    let left = interval, used = 0, pct = 0, statusColor = 'var(--ok)', forecast = '';
+    if (last) {
+      used = Math.max(0, c.odo - last.mileage);
+      left = interval - used;
+      pct = Math.min(100, Math.round((used / interval) * 100));
+      if (left <= 0) statusColor = 'var(--bad)';
+      else if (pct >= 80) statusColor = 'var(--warn)';
+      if (pace && left > 0) {
+        const dt = new Date(Date.now() + (left / pace) * 86400000);
+        forecast = ` • прогноз ${dt.toLocaleDateString('ru-RU', {month:'short', year:'numeric'})}`;
+      }
+    } else statusColor = 'var(--muted)';
+
+    const badgeText = !last ? 'Не задано' : (left >= 0 ? `Осталось ${fmt(left)} км` : `Перепробег ${fmt(Math.abs(left))} км`);
+    const subText = last ? `Замена на ${fmt(last.mileage)} км (интервал ${fmt(interval)})${forecast}` : `Интервал: ${fmt(interval)} км • нажмите кнопку ниже после замены`;
+    const isDefault = ['Моторное масло','Воздушный фильтр','Салонный фильтр','КПП','Редукторы'].includes(cat);
+
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <span class="node-ico">${getNodeIcon(cat)}</span>
+          <span class="card-title">${cat}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="badge" style="color:${statusColor}">${badgeText}</span>
+          ${!isDefault ? `<button class="btn btn-sm btn-danger" onclick="deleteNode('${cat}')">✕</button>` : ''}
+        </div>
+      </div>
+      <div class="progress"><div class="progress-bar" style="width:${last ? pct : 0}%;background:${statusColor}"></div></div>
+      <div class="meta-row"><span>${subText}</span></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ok" style="flex:1" onclick="quickReplace('${cat}')">⚡ Заменил сегодня</button>
+        <button class="btn btn-sm" onclick="editInterval('${cat}')">⚙️ ${fmt(interval)}</button>
+      </div>`;
+    box.appendChild(el);
+  });
+}
+
+function quickReplace(cat) {
+  const c = activeCar();
+  c.records.unshift({ id: Date.now(), date: new Date().toISOString().slice(0,10), mileage: c.odo || 0, category: cat, materials: '', master: '—', cost: 0, note: 'Быстрая отметка' });
+  saveState(); renderAll();
+}
+
+function editInterval(cat) {
+  const c = activeCar();
+  const val = prompt(`Новый интервал (км) для «${cat}»:`, c.intervals[cat]);
+  if (val && Number(val) > 0) { c.intervals[cat] = Number(val); saveState(); renderAll(); }
+}
+
+function openNodeModal() { document.getElementById('nodeNameInput').value = ''; document.getElementById('nodeIntInput').value = ''; document.getElementById('nodeModal').classList.add('open'); }
+
+function saveNode() {
+  const name = document.getElementById('nodeNameInput').value.trim();
+  const val = Number(document.getElementById('nodeIntInput').value);
+  if (!name || val <= 0) return alert('Укажите название узла и интервал в км');
+  activeCar().intervals[name] = val;
+  saveState(); closeModals(); renderAll();
+}
+
+function deleteNode(cat) {
+  if (!confirm(`Удалить карточку «${cat}»?`)) return;
+  delete activeCar().intervals[cat];
+  saveState(); renderAll();
+}
+
+function updateOdo(val) { activeCar().odo = Math.max(0, Number(val) || 0); saveState(); renderAll(); }
+
+function getAllCategories(c) {
+  const set = new Set(['Все', ...Object.keys(c.intervals), 'Прочее ТО']);
+  c.records.forEach(r => set.add(normalizeCat(r.category)));
+  return Array.from(set);
+}
+
+function renderHist(c) {
+  const filtersBox = document.getElementById('histFilters');
+  const cats = getAllCategories(c);
+  if (!cats.includes(c.filter)) c.filter = 'Все';
+  filtersBox.innerHTML = cats.map(cat => `<button class="chip ${c.filter === cat ? 'active' : ''}" onclick="setFilter('${cat}')">${cat === 'Все' ? 'Все' : getNodeIcon(cat) + ' ' + cat}</button>`).join('');
+
+  const list = document.getElementById('histList');
+  const items = [...c.records].filter(r => c.filter === 'Все' || normalizeCat(r.category) === c.filter).sort((a,b) => b.mileage - a.mileage || new Date(b.date) - new Date(a.date));
+  if (!items.length) { list.innerHTML = '<div class="empty">Записей пока нет. Нажмите «+ Добавить запись ТО» или восстановите бэкап во вкладке «Шпаргалка».</div>'; return; }
+
+  list.innerHTML = items.map(r => {
+    const catName = normalizeCat(r.category);
+    return `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title-wrap"><span class="node-ico">${getNodeIcon(catName)}</span><span class="card-title">${catName}</span></div>
+        <span class="badge">${fmt(r.mileage)} км</span>
+      </div>
+      <div class="meta-row"><span>📅 ${r.date || '—'} • ${r.master || '—'}</span><span style="color:var(--accent);font-weight:700">${r.cost ? fmt(r.cost) + ' ₽' : ''}</span></div>
+      ${r.materials ? `<div style="font-size:13px;margin-bottom:4px">${r.materials}</div>` : ''}
+      ${r.note ? `<div style="font-size:12px;color:var(--muted);margin-bottom:8px">${r.note}</div>` : ''}
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn btn-sm" onclick="openRecordModal(${r.id})">✏️ Изменить</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteRecord(${r.id})">Удалить</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setFilter(cat) { activeCar().filter = cat; saveState(); renderHist(activeCar()); }
+
+function fillCatSelect(selectId, selected) {
+  const c = activeCar();
+  const cats = [...Object.keys(c.intervals), 'Тормозная система', 'Подвеска', 'Двигатель / Прочее ТО'];
+  if (selected && !cats.includes(selected)) cats.unshift(selected);
+  document.getElementById(selectId).innerHTML = cats.map(x => `<option value="${x}" ${x===selected?'selected':''}>${x}</option>`).join('');
+}
+
+function openRecordModal(id = null) {
+  const c = activeCar();
+  const r = id ? c.records.find(x => x.id === id) : null;
+  document.getElementById('recModalTitle').textContent = r ? 'Редактировать запись' : 'Новая запись ТО';
+  document.getElementById('recId').value = r ? r.id : '';
+  document.getElementById('recDate').value = r ? r.date : new Date().toISOString().slice(0,10);
+  document.getElementById('recMileage').value = r ? r.mileage : (c.odo || '');
+  fillCatSelect('recCat', r ? normalizeCat(r.category) : Object.keys(c.intervals)[0]);
+  document.getElementById('recMat').value = r ? r.materials : '';
+  document.getElementById('recMaster').value = r ? r.master : '';
+  document.getElementById('recCost').value = r ? r.cost : 0;
+  document.getElementById('recNote').value = r ? r.note : '';
+  document.getElementById('recModal').classList.add('open');
+}
+
+function saveRecord() {
+  const c = activeCar();
+  const id = document.getElementById('recId').value;
+  const obj = {
+    id: id ? Number(id) : Date.now(),
+    date: document.getElementById('recDate').value,
+    mileage: Number(document.getElementById('recMileage').value) || 0,
+    category: document.getElementById('recCat').value,
+    materials: document.getElementById('recMat').value.trim(),
+    master: document.getElementById('recMaster').value.trim() || '—',
+    cost: Number(document.getElementById('recCost').value) || 0,
+    note: document.getElementById('recNote').value.trim()
+  };
+  if (id) {
+    const idx = c.records.findIndex(x => x.id === Number(id));
+    if (idx > -1) c.records[idx] = obj;
+  } else c.records.unshift(obj);
+  if (obj.mileage > c.odo) c.odo = obj.mileage;
+  saveState(); closeModals(); renderAll();
+}
+
+function deleteRecord(id) {
+  if (!confirm('Удалить запись?')) return;
+  const c = activeCar();
+  c.records = c.records.filter(x => x.id !== id);
+  saveState(); renderAll();
+}
+
+function renderPlan(c) {
+  const total = c.plans.reduce((s, p) => s + (Number(p.budget) || 0), 0);
+  document.getElementById('planTotal').textContent = fmt(total) + ' ₽';
+  const box = document.getElementById('planList');
+  if (!c.plans.length) { box.innerHTML = '<div class="empty">Список плановых работ пуст.</div>'; return; }
+  box.innerHTML = c.plans.map(p => {
+    const catName = normalizeCat(p.category);
+    return `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title-wrap"><span class="node-ico">${getNodeIcon(catName)}</span><span class="card-title">${p.title}</span></div>
+        <span class="badge" style="color:var(--accent)">${fmt(p.budget)} ₽</span>
+      </div>
+      <div class="meta-row"><span>${catName} • ${p.targetDate || ''} ${p.targetMileage ? '(' + fmt(p.targetMileage) + ' км)' : ''}</span></div>
+      ${p.note ? `<div style="font-size:12px;color:var(--muted);margin-bottom:8px">${p.note}</div>` : ''}
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ok btn-sm" style="flex:1" onclick="completePlan(${p.id})">✅ Выполнено -> в историю</button>
+        <button class="btn btn-sm btn-danger" onclick="deletePlan(${p.id})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openPlanModal() {
+  document.getElementById('planId').value = '';
+  document.getElementById('planTitle').value = '';
+  fillCatSelect('planCat', 'Моторное масло');
+  document.getElementById('planMileage').value = '';
+  document.getElementById('planDate').value = '';
+  document.getElementById('planBudget').value = 0;
+  document.getElementById('planNote').value = '';
+  document.getElementById('planModal').classList.add('open');
+}
+
+function savePlan() {
+  const title = document.getElementById('planTitle').value.trim();
+  if (!title) return alert('Укажите название работы');
+  activeCar().plans.push({
+    id: Date.now(), title,
+    category: document.getElementById('planCat').value,
+    targetMileage: Number(document.getElementById('planMileage').value) || 0,
+    targetDate: document.getElementById('planDate').value.trim(),
+    budget: Number(document.getElementById('planBudget').value) || 0,
+    note: document.getElementById('planNote').value.trim()
+  });
+  saveState(); closeModals(); renderAll();
+}
+
+function completePlan(id) {
+  const c = activeCar();
+  const p = c.plans.find(x => x.id === id);
+  if (!p) return;
+  c.records.unshift({ id: Date.now(), date: new Date().toISOString().slice(0,10), mileage: c.odo || p.targetMileage || 0, category: p.category, materials: p.title, master: '—', cost: Number(p.budget) || 0, note: p.note || '' });
+  c.plans = c.plans.filter(x => x.id !== id);
+  saveState(); renderAll();
+}
+
+function deletePlan(id) { const c = activeCar(); c.plans = c.plans.filter(x => x.id !== id); saveState(); renderAll(); }
+
+function renderCheat(c) {
+  const info = [
+    c.car.year ? `Год: ${c.car.year}` : '',
+    c.car.plate ? `Госномер: ${c.car.plate}` : '',
+    c.car.engine ? `ДВС/КПП: ${c.car.engine}` : '',
+    c.car.vin ? `VIN: ${c.car.vin}` : ''
+  ].filter(Boolean);
+  document.getElementById('carInfoBox').innerHTML = info.length ? info.join('<br>') : 'Нажмите «Изменить», чтобы заполнить данные машины';
+
+  const recs = c.records.filter(r => r.mileage > 0).sort((a,b) => a.mileage - b.mileage);
+  const totalCost = c.records.reduce((s, r) => s + (Number(r.cost) || 0), 0);
+  if (recs.length >= 2 && totalCost > 0) {
+    const dist = Math.max(c.odo, recs[recs.length-1].mileage) - recs[0].mileage;
+    if (dist > 0) document.getElementById('costStats').innerHTML = `Всего затрат: <b style="color:var(--text)">${fmt(totalCost)} ₽</b> за ${fmt(dist)} км (~<b style="color:var(--accent)">${(totalCost/dist).toFixed(2)} ₽/км</b>)`;
+  } else {
+    document.getElementById('costStats').textContent = totalCost > 0 ? `Всего затрат в истории: ${fmt(totalCost)} ₽` : 'Добавьте записи с ценой в историю для расчета стоимости 1 км.';
+  }
+
+  const list = document.getElementById('cheatList');
+  list.innerHTML = !c.cheat.length ? '<div style="font-size:12px;color:var(--muted)">Список артикулов пуст.</div>' : c.cheat.map(item => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">
+      <div><div style="font-size:13px;font-weight:600">${item.name}</div><div style="font-size:12px;color:var(--accent)">${item.val}</div></div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sm" onclick="openCheatModal(${item.id})">✏️</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteCheat(${item.id})">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+function openCheatModal(id = null) {
+  const c = activeCar();
+  const item = id ? c.cheat.find(x => x.id === id) : null;
+  document.getElementById('cheatId').value = item ? item.id : '';
+  document.getElementById('cheatName').value = item ? item.name : '';
+  document.getElementById('cheatVal').value = item ? item.val : '';
+  document.getElementById('cheatModal').classList.add('open');
+}
+
+function saveCheat() {
+  const name = document.getElementById('cheatName').value.trim();
+  const val = document.getElementById('cheatVal').value.trim();
+  if (!name) return;
+  const c = activeCar();
+  const id = document.getElementById('cheatId').value;
+  if (id) {
+    const idx = c.cheat.findIndex(x => x.id === Number(id));
+    if (idx > -1) c.cheat[idx] = { id: Number(id), name, val };
+  } else c.cheat.push({ id: Date.now(), name, val });
+  saveState(); closeModals(); renderAll();
+}
+
+function deleteCheat(id) { const c = activeCar(); c.cheat = c.cheat.filter(x => x.id !== id); saveState(); renderAll(); }
+
+function openCarModal() {
+  const c = activeCar().car;
+  document.getElementById('carNameInput').value = c.name || '';
+  document.getElementById('carYearInput').value = c.year || '';
+  document.getElementById('carPlateInput').value = c.plate || '';
+  document.getElementById('carEngineInput').value = c.engine || '';
+  document.getElementById('carVinInput').value = c.vin || '';
+  document.getElementById('carModal').classList.add('open');
+}
+
+function saveCar() {
+  activeCar().car = {
+    name: document.getElementById('carNameInput').value.trim() || 'Мой автомобиль',
+    year: document.getElementById('carYearInput').value.trim(),
+    plate: document.getElementById('carPlateInput').value.trim(),
+    engine: document.getElementById('carEngineInput').value.trim(),
+    vin: document.getElementById('carVinInput').value.trim()
+  };
+  saveState(); closeModals(); renderAll();
+}
+
+function openGarageModal() {
+  document.getElementById('garageList').innerHTML = state.cars.map(car => `
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;border-color:${car.id===state.activeId?'var(--accent)':'var(--border)'}">
+      <div onclick="selectCar('${car.id}')" style="flex:1;cursor:pointer">
+        <div style="font-weight:700">${car.car.name || 'Автомобиль'} ${car.id===state.activeId?'✓':''}</div>
+        <div style="font-size:12px;color:var(--muted)">Пробег: ${fmt(car.odo)} км ${car.car.plate ? '• ' + car.car.plate : ''}</div>
+      </div>
+      ${state.cars.length > 1 ? `<button class="btn btn-sm btn-danger" onclick="removeCar('${car.id}')">✕</button>` : ''}
+    </div>`).join('');
+  document.getElementById('garageModal').classList.add('open');
+}
+
+function selectCar(id) { state.activeId = id; saveState(); closeModals(); renderAll(); }
+
+function addNewCar() {
+  const name = prompt('Название нового автомобиля:', 'Второй автомобиль');
+  if (!name) return;
+  const nc = createBlankCar(name.trim());
+  state.cars.push(nc); state.activeId = nc.id;
+  saveState(); closeModals(); renderAll();
+}
+
+function removeCar(id) {
+  if (!confirm('Удалить автомобиль и всю его историю?')) return;
+  state.cars = state.cars.filter(x => x.id !== id);
+  if (state.activeId === id) state.activeId = state.cars[0].id;
+  saveState(); openGarageModal(); renderAll();
+}
+
+function exportCarJSON() {
+  const c = activeCar();
+  document.getElementById('jsonArea').value = JSON.stringify({ car: c.car, odo: c.odo, intervals: c.intervals, records: c.records, plans: c.plans, cheat: c.cheat });
+}
+
+function exportGarageJSON() { document.getElementById('jsonArea').value = JSON.stringify(state); }
+
+function importJSON() {
+  try {
+    const raw = document.getElementById('jsonArea').value.trim();
+    if (!raw) return alert('Вставьте JSON в поле выше');
+    const data = JSON.parse(raw);
+    if (data.cars && Array.isArray(data.cars)) { state = data; saveState(); renderAll(); return alert('Весь гараж успешно восстановлен!'); }
+    const c = activeCar();
+    if (data.car) c.car = { ...c.car, ...data.car };
+    if (typeof data.odo === 'number') c.odo = data.odo;
+    if (data.intervals && typeof data.intervals === 'object') {
+      const nextInt = {};
+      Object.keys(data.intervals).forEach(k => { nextInt[normalizeCat(k)] = data.intervals[k]; });
+      c.intervals = nextInt;
+    }
+    if (Array.isArray(data.records)) c.records = data.records.map(r => ({ ...r, category: normalizeCat(r.category) }));
+    if (Array.isArray(data.plans)) c.plans = data.plans;
+    if (Array.isArray(data.cheat)) c.cheat = data.cheat;
+    saveState(); renderAll(); alert('Данные автомобиля успешно восстановлены!');
+  } catch (e) { alert('Ошибка в формате JSON: ' + e.message); }
+}
+
+async function shareCleanFile() {
+  const cleanHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([cleanHtml], { type: 'text/html;charset=utf-8' });
+  const file = new File([blob], 'AutoPulse.html', { type: 'text/html' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ title: 'АвтоПульс — Сервисная книжка', text: 'АвтоПульс (AutoPulse) — цифровая сервисная книжка для гаража от Николая Аксенова (Владивосток).', files: [file] });
+      return;
+    } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'AutoPulse.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  alert('Чистый файл AutoPulse.html сохранён в «Загрузки» — его можно сразу прикрепить в WhatsApp или Telegram!');
+}
+
+renderAll();
+</script>
+</body>
+</html>
