@@ -899,7 +899,7 @@ async function shareCleanFile() {
   alert('Чистый файл AutoPulse.html сохранён в «Загрузки» — его можно сразу прикрепить в WhatsApp или Telegram!');
 }
   function shareAppLink() {
-  const url = 'https://github.io';
+  const url = window.location.origin + window.
   const text = 'АвтоПульс — бесплатная цифровая сервисная книжка для гаража: ' + url;
   if (navigator.share) {
     navigator.share({ title: 'АвтоПульс (AutoPulse)', text: text, url: url }).catch(() => {});
