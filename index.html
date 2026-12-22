@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="author" content="Николай Аксенов, Владивосток">
 <meta name="description" content="АвтоПульс (AutoPulse) — бесплатная цифровая сервисная книжка для семейного гаража без рекламы и подписок.">
 <meta property="og:title" content="АвтоПульс (AutoPulse) — Цифровая сервисная книжка">
@@ -13,6 +13,10 @@
 <link rel="manifest" href="./manifest.json">
 <title>АвтоПульс — Сервисная книжка</title>
 <style>
+  header { padding-top: calc(12px + env(safe-area-inset-top, 24px)) !important; }
+nav { padding-bottom: calc(8px + env(safe-area-inset-bottom, 16px)) !important; }
+main { padding-bottom: calc(88px + env(safe-area-inset-bottom, 20px)) !important; }
+  
   :root {
     --bg: #0b1120;
     --card: #131c31;
