@@ -173,6 +173,8 @@
       </div>
       <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Отправит чистый файл «АвтоПульс» (без ваших личных записей и пробега) другу в WhatsApp или Telegram.</p>
       <button class="btn btn-primary btn-full" onclick="shareCleanFile()">📤 Отправить чистый файл</button>
+            <button class="btn btn-primary btn-full" style="margin-top:8px;" onclick="shareAppLink()">🔗 Поделиться ссылкой</button>
+      
     </div>
 
     <div class="card">
@@ -896,6 +898,16 @@ async function shareCleanFile() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   alert('Чистый файл AutoPulse.html сохранён в «Загрузки» — его можно сразу прикрепить в WhatsApp или Telegram!');
 }
+  function shareAppLink() {
+  const url = 'https://github.io';
+  const text = 'АвтоПульс — бесплатная цифровая сервисная книжка для гаража: ' + url;
+  if (navigator.share) {
+    navigator.share({ title: 'АвтоПульс (AutoPulse)', text: text, url: url }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => alert('Ссылка скопирована!'));
+  }
+  }
+  
 
 renderAll();
 </script>
