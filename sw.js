@@ -1,4 +1,4 @@
-const CACHE_NAME = 'autopulse-pwa-v1';
+const CACHE_NAME = 'autopulse-pwa-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-512.png'];
 
 self.addEventListener('install', event => {
